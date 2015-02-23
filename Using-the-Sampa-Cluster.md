@@ -1,6 +1,6 @@
-The Sampa group has a cluster of nearly 100 machines of widely varying capabilities. The smallest machines have a single P4 with 1GB ram, and the largest has 48 cores and 64GB. Most are connected only with gigabit ethernet, while some have 40 gigabit Infiniband.
+The Sampa group has a cluster of ~40 machines connected with 40 gigabit Infiniband.
 
-Many are under the control of a parallel job submission system. This used to be Condor, but in order to better support multicore machines, a large fraction of the cluster is now controlled by Slurm. This document describes how to use the Slurm-scheduled machines.
+Many are under the control of a parallel job submission system called Slurm. This document describes how to use the Slurm-scheduled machines.
 
 ## Connecting to the Sampa private network
 
