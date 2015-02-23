@@ -12,7 +12,7 @@ If you are in the lab, or if you have set up the VPN on your computer (see http:
 
     ssh cluster.sampa
 
-A number of other approaches also exist, which are described here: https://github.com/uwsampa/sampaCluster/wiki/Connecting-to-the-Sampa-private-network.
+More details are [here](https://github.com/uwsampa/sampaCluster/wiki/Connecting-to-the-Sampa-private-network).
 
 ## Running a single job immediately
 The `srun` command lets you do this. By default, it allocates a single thread (of a single core of a single node) and runs one copy of its argument. The `--exclusive` argument keeps other jobs from running on that node while the job executes, so that you can use multiple cores on that node without interfering. It’s also possible to partition the cores and other resources of a node between multiple jobs. See the man page or the web for more info on all of srun’s many capabilities. Example:
