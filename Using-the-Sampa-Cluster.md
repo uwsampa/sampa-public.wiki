@@ -121,14 +121,22 @@ Slurm has the ability to control affinity of processes it spawns. As long as you
 Note: mem_bind doesn’t seem to work right now....
 
 ## Using disk space
-Home directories are stored on an NFS server shared across the entire cluster. This server currently has limited disk space. If you need to read/write lots of data while your job runs, use the local /scratch directory mounted on each node. If you need to store lots of data for a long time, talk to Jacob.
+Home directories are stored on an NFS server shared across the entire cluster. This server currently has limited disk space. If you need to read/write lots of private local data while your job runs, use the local /scratch directory mounted on each node. If you need to read/write shared data, create a directory under /shared, which is mounted on all machines. Just try to avoid reading or writing lots of data stored in your home directory.
 
 ## Reserving nodes
 
-At times, we may want to dedicate access to some subset of nodes to a particular user. If you have sudo privileges, you can tell Slurm about this with a command like
+Use our script ```srun-reserve```. To reserve 4 nodes for 14 days, run a command like this:
+   
+   $ srun-reserve --nodes=4 --time=14-0
+   Submitted batch job 18843
+   Tue Jun  2 16:37:07 2015
+     JOBID PARTITION     NAME     USER    STATE       TIME TIMELIMIT  NODES NODELIST(REASON)
+     18843     sampa reserved   nelson  RUNNING       0:00 14-00:00:00      4 n[27-28,35-36]
 
-    sudo scontrol create reservation starttime=2012-03-23T16:00 duration=120 nodes=n48,n49 user=nelson,bdmyers
+When you see "Submitted batch job" you know the nodes are ready to use. You can see that this job has been allocated nodes n27, n28, n35, and n36. 
 
-This says that nelson and bdmyers can have exclusive access to nodes n48 and n49 for two hours starting on March 23 at 4pm. Slurm will make sure no jobs are running on those nodes at that time. The machines can then be accessed outside Slurm through SSH, or Slurm jobs can be scheduled within the reservation:
+When you are done with the reservation use ```scancel``` to kill the job:
 
-    sbatch --reservation=nelson_5 ./job.sb
+   scancel 18843
+
+Slurm has another mechanism for reserving nodes with ```scontrol``` but we discourage its use; its confusing UI often leads to reservations overlapping with other jobs.
