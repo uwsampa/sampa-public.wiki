@@ -143,4 +143,15 @@ When you are done with the reservation use ```scancel``` to kill the job:
 scancel 18843
 ```
 
+You can run things on all the machines under this reservation with `srun` by specifying the job id:
+
+```
+$ srun --jobid=18854 bash -c 'echo hello from $(hostname)'
+hello from n36
+hello from n35
+hello from n33
+hello from n34
+```
+
 Slurm has another mechanism for reserving nodes with ```scontrol``` but we discourage its use; its confusing UI often leads to reservations overlapping with other jobs.
+
