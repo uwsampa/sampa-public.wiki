@@ -17,7 +17,7 @@ More details are [here](https://github.com/uwsampa/sampaCluster/wiki/Connecting-
 ## Mapping the /sampa drive to your local machine (MacOSX)
 
 If you wish to map the /sampa drive on to your local machine (if for instance you would be more productive editing the files on the /sampa drive from the comfort of your favorite GUI-based text editor) follow the steps below. Those instructions only apply for MacOSX:
-* First and foremost you need to make sure that your uid matches your sampa user name. It's a little tricky to modify your uid, but you can find information online on how to do it.
+* First and foremost you need to make sure that your uid matches your sampa user name. It's a little tricky to modify your uid, but you can refer to this [guide](https://www.inteller.net/notes/change-user-id-on-snow-leopard).
 * Make sure you have a connection open to the Sampa VPN (e.g. using Tunnelblick). If you don't know how to connect to the Sampa VPN, refer to the instructions above.
 * Create a sampa directory on your local machine: `sudo mkdir /sampa`
 * Next edit the `auto_master` file in the `/etc` directory to add the following line: `/-          auto_sampa`
