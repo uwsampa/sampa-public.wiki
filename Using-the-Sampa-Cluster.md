@@ -8,7 +8,7 @@ Most of our machines have IP addresses that are not directly reachable from the 
 
     ssh sampa-gw.cs.washington.edu
 
-If you are in the lab, or if you have set up the VPN on your computer (see http://sampa.cs.washington.edu/vpn for details on how to do this), you can SSH directly to the cluster headend like this:
+If you are in the lab, or if you have set up the VPN on your computer (see https://github.com/uwsampa/sampaCluster/wiki/Sampa-VPN-Clients for details on how to do this), you can SSH directly to the cluster headend like this:
 
     ssh cluster.sampa
 
@@ -166,4 +166,3 @@ hello from n34
 ```
 
 Slurm has another mechanism for reserving nodes with ```scontrol``` but we discourage its use; its confusing UI often leads to reservations overlapping with other jobs.
-
