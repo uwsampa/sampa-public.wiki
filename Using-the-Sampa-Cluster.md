@@ -166,3 +166,13 @@ hello from n34
 ```
 
 Slurm has another mechanism for reserving nodes with ```scontrol``` but we discourage its use; its confusing UI often leads to reservations overlapping with other jobs.
+
+## Check/Install packages
+
+There are many packages installed under /sampa/share/linuxbrew. To use them, you can modify the settings.sh file and then do the following:
+
+```
+source /sampa/share/linuxbrew/settings.sh
+```
+
+Or add it into your bashrc file.
