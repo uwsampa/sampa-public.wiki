@@ -25,6 +25,19 @@ If you wish to map the /sampa drive on to your local machine (if for instance yo
 * Now restart automount: `sudo automoutn -vc`
 * The /sampa drive should now be mapped to your local machine! 
 
+## Mounting /sampa and /shared from Linux
+
+The following commands should allow you to mount /sampa and /shared from within the sampa network:
+
+    sudo mount praia:/sampa /sampa
+    sudo mount n08:/compressed /shared
+
+Or add these to /etc/fstab to mount on start up:
+
+    praia:/sampa /sampa nfs4 defaults,hard,intr 0 0
+    n08:/compressed /shared nfs4 defaults,hard,intr,noacl,rsize=262144,wsize=282144 0 0
+
+The /sampa and /shared directories should be created before attempting mount.
 
 ## Running a single job immediately
 The `srun` command lets you do this. By default, it allocates a single thread (of a single core of a single node) and runs one copy of its argument. The `--exclusive` argument keeps other jobs from running on that node while the job executes, so that you can use multiple cores on that node without interfering. It’s also possible to partition the cores and other resources of a node between multiple jobs. See the man page or the web for more info on all of srun’s many capabilities. Example:
