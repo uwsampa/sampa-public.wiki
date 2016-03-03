@@ -22,7 +22,7 @@ If you wish to map the /sampa drive on to your local machine (if for instance yo
 * Create a sampa directory on your local machine: `sudo mkdir /sampa`
 * Next edit the `auto_master` file in the `/etc` directory to add the following line: `/-          auto_sampa`
 * Create a new file `auto_sampa` in the `/etc` directory and set its content to the following line `/sampa -resvport,bg,hard,rw,nfc,nolocks,locallocks,intr,wsize=32768,rsize=32768,tcp 10.1.1.1:/sampa`
-* Now restart automount: `sudo automoutn -vc`
+* Now restart automount: `sudo automount -vc`
 * The /sampa drive should now be mapped to your local machine! 
 
 ## Mounting /sampa and /shared from Linux
