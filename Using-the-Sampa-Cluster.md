@@ -189,3 +189,24 @@ source /sampa/share/linuxbrew/settings.sh
 ```
 
 Or add it into your bashrc file.
+
+
+## Reboot nodes
+
+It might be good to reboot the cluster nodes every once in a while. Especially if the `/tmp` fills up on these nodes (seeing a node marked as "drain" in slurm might point towards that problem). Here's what to do to reboot nodes (assume that we are rebooting nodes n[14-18] in this example):
+
+```
+for i in 14 15 16 17 18; do sudo ipmitool -Usampa -f /sampa/share/ipmi/pw -Hc$i power cycle; done
+```
+
+Once the nodes are back up, they may be marked as "down" by slurm when running `sinfo`. To alleviate this issue run:
+
+```
+sudo scontrol update nodename=n[14-18] state=resume
+```
+
+For completeness, if you need to check that `/tmp` is empty on all of these nodes:
+
+```
+srun --partition=sampa --nodes=21 --label df -h | grep /tmp
+```
