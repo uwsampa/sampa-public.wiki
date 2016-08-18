@@ -1,4 +1,4 @@
-The Sampa group has a cluster of ~40 machines connected with 40 gigabit Infiniband.
+The Sampa group has a cluster of ~40 machines connected with 40 gigabit Infiniband (10 gigabit Ethernet).
 
 Many are under the control of a parallel job submission system called Slurm. This document describes how to use the Slurm-scheduled machines.
 
