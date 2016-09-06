@@ -14,31 +14,6 @@ If you are in the lab, or if you have set up the VPN on your computer (see https
 
 More details are [here](https://github.com/uwsampa/sampaCluster/wiki/Connecting-to-the-Sampa-private-network).
 
-## Mapping the /sampa drive to your local machine (MacOSX)
-
-If you wish to map the /sampa drive on to your local machine (if for instance you would be more productive editing the files on the /sampa drive from the comfort of your favorite GUI-based text editor) follow the steps below. Those instructions only apply for MacOSX:
-* First and foremost you need to make sure that your uid matches your sampa user name. It's a little tricky to modify your uid, but you can refer to this [guide](https://www.inteller.net/notes/change-user-id-on-snow-leopard).
-* Make sure you have a connection open to the Sampa VPN (e.g. using Tunnelblick). If you don't know how to connect to the Sampa VPN, refer to the instructions above.
-* Create a sampa directory on your local machine: `sudo mkdir /sampa`
-* Next edit the `auto_master` file in the `/etc` directory to add the following line: `/-          auto_sampa`
-* Create a new file `auto_sampa` in the `/etc` directory and set its content to the following line `/sampa -resvport,bg,hard,rw,nfc,nolocks,locallocks,intr,wsize=32768,rsize=32768,tcp 10.1.1.1:/sampa`
-* Now restart automount: `sudo automount -vc`
-* The /sampa drive should now be mapped to your local machine! 
-
-## Mounting /sampa and /shared from Linux
-
-The following commands should allow you to mount /sampa and /shared from within the sampa network:
-
-    sudo mount praia:/sampa /sampa
-    sudo mount n08:/compressed /shared
-
-Or add these to /etc/fstab to mount on start up:
-
-    praia:/sampa /sampa nfs4 defaults,hard,intr 0 0
-    n08:/compressed /shared nfs4 defaults,hard,intr,noacl,rsize=262144,wsize=282144 0 0
-
-The /sampa and /shared directories should be created before attempting mount.
-
 ## Running a single job immediately
 The `srun` command lets you do this. By default, it allocates a single thread (of a single core of a single node) and runs one copy of its argument. The `--exclusive` argument keeps other jobs from running on that node while the job executes, so that you can use multiple cores on that node without interfering. It’s also possible to partition the cores and other resources of a node between multiple jobs. See the man page or the web for more info on all of srun’s many capabilities. Example:
 
@@ -179,6 +154,32 @@ hello from n34
 ```
 
 Slurm has another mechanism for reserving nodes with ```scontrol``` but we discourage its use; its confusing UI often leads to reservations overlapping with other jobs.
+
+
+## Mapping the /sampa drive to your local machine (MacOSX)
+
+If you wish to map the /sampa drive on to your local machine (if for instance you would be more productive editing the files on the /sampa drive from the comfort of your favorite GUI-based text editor) follow the steps below. Those instructions only apply for MacOSX:
+* First and foremost you need to make sure that your uid matches your sampa user name. It's a little tricky to modify your uid, but you can refer to this [guide](https://www.inteller.net/notes/change-user-id-on-snow-leopard).
+* Make sure you have a connection open to the Sampa VPN (e.g. using Tunnelblick). If you don't know how to connect to the Sampa VPN, refer to the instructions above.
+* Create a sampa directory on your local machine: `sudo mkdir /sampa`
+* Next edit the `auto_master` file in the `/etc` directory to add the following line: `/-          auto_sampa`
+* Create a new file `auto_sampa` in the `/etc` directory and set its content to the following line `/sampa -resvport,bg,hard,rw,nfc,nolocks,locallocks,intr,wsize=32768,rsize=32768,tcp 10.1.1.1:/sampa`
+* Now restart automount: `sudo automount -vc`
+* The /sampa drive should now be mapped to your local machine! 
+
+## Mounting /sampa and /shared from Linux
+
+The following commands should allow you to mount /sampa and /shared from within the sampa network:
+
+    sudo mount praia:/sampa /sampa
+    sudo mount n08:/compressed /shared
+
+Or add these to /etc/fstab to mount on start up:
+
+    praia:/sampa /sampa nfs4 defaults,hard,intr 0 0
+    n08:/compressed /shared nfs4 defaults,hard,intr,noacl,rsize=262144,wsize=282144 0 0
+
+The /sampa and /shared directories should be created before attempting mount.
 
 ## Check/Install packages
 
