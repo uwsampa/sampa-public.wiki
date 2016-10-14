@@ -137,6 +137,8 @@ Tue Jun  2 16:37:07 2015
 
 When you see "Submitted batch job" you know the nodes are ready to use. You can see that this job has been allocated nodes n27, n28, n35, and n36. 
 
+You can use the ```-w``` flag to reserve a particular node or nodes.
+
 When you are done with the reservation use ```scancel``` to kill the job:
 
 ```
